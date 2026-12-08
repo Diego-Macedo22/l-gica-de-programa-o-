@@ -1115,6 +1115,34 @@ function tdSpots(s){const out=[];
  if(s==='remover'){for(const f of G.fort.values())out.push([f.i,f.j]);for(const t of G.tiles.values())if(t.b)out.push([t.i,t.j]);return out}
  for(let i=TD.i0;i<TD.i1;i++)for(let j=TD.j0;j<=TD.j1;j++)if(!isCore(i,j)&&!G.fort.has(key(i,j)))out.push([i,j]);return out}
 // desenho
+function kiosk(x,y,roof,e,n){ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(x-17,y-11,38,28);ctx.fillStyle='#f4ead0';ctx.fillRect(x-18,y-6,36,22);ctx.fillStyle=roof;ctx.beginPath();ctx.moveTo(x-22,y-4);ctx.lineTo(x,y-18);ctx.lineTo(x+22,y-4);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';for(let k=-18;k<18;k+=8)ctx.fillRect(x+k,y-5,4,3);drawEmo(e,x,y+6,9);ctx.font='800 8px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=2.5;ctx.strokeText(n,x,y+26);ctx.fillText(n,x,y+26)}
+function canoa(x,y,a,c){ctx.save();ctx.translate(x,y+Math.sin(G.time*1.5+x+y)*1.5);ctx.rotate(a+Math.sin(G.time+y)*.05);ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(2,3,24,7,0,0,6.28);ctx.fill();ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(-24,0);ctx.quadraticCurveTo(0,-9,24,0);ctx.quadraticCurveTo(0,9,-24,0);ctx.fill();ctx.fillStyle='#6b4520';ctx.beginPath();ctx.moveTo(-19,0);ctx.quadraticCurveTo(0,-5,19,0);ctx.quadraticCurveTo(0,5,-19,0);ctx.fill();ctx.fillStyle=c;ctx.fillRect(-2,-5,3,10);ctx.restore()}
+function bench(x,y,v){ctx.fillStyle='#7a4a24';if(v){ctx.fillRect(x-3,y-11,7,22)}else{ctx.fillRect(x-11,y-3,22,7)}ctx.fillStyle='#4a2a10';if(v)ctx.fillRect(x+3,y-11,2,22);else ctx.fillRect(x-11,y+3,22,2)}
+function drawPFCity(l){const my0=(TD.j0-.5)*T,my1=(TD.j1+.5)*T;
+ // calçadão com piso de faixas e coqueiros
+ ctx.fillStyle='#e8dcc4';ctx.fillRect(-RW-30,l.y+40,30,l.h-80);ctx.fillStyle='#c8553a';for(let y=l.y+40;y<l.y+l.h-40;y+=24)ctx.fillRect(-RW-30,y,30,8);
+ ctx.fillStyle='#fff';ctx.fillRect(-RW-4,l.y+40,4,l.h-80);
+ // barcos amarrados na beira
+ const bc=['#d84a3a','#2a7ad8','#e8b030','#3aa060','#f0f0f0'];for(let k=0;k<9;k++){const y=l.y+120+k*((l.h-240)/8);if(Math.abs(y)<60)continue;canoa(-RW+22,y,1.57+(k%2?.25:-.2),bc[k%5])}
+ // quiosques nas pontas da orla
+ kiosk(-RW-70,my0-55,'#e05a2a','🥥','Coco gelado');kiosk(-RW-150,my0-55,'#2a8ad8','🐟','Peixe frito');kiosk(-RW-230,my0-55,'#9a3ad8','🍧','Açaí');
+ kiosk(-RW-70,my1+60,'#e8b030','🌽','Milho');kiosk(-RW-150,my1+60,'#3aa060','🍢','Espetinho');kiosk(-RW-230,my1+60,'#e05a8a','🍦','Sorvete');
+ // coqueiros ao longo da orla
+ for(let y=my0-150;y<my1+170;y+=110)if(Math.abs(y)>70)palm(-RW-46,y,hash(y)*.7);
+ // praça da família: piso, coqueiros, bancos, parquinho
+ ctx.strokeStyle='#c8553a';ctx.lineWidth=6;ctx.setLineDash([14,10]);ctx.beginPath();ctx.arc(TD.cx,TD.cy,138,0,6.28);ctx.stroke();ctx.setLineDash([]);
+ for(let k=0;k<12;k++){const a=k/12*6.28+.26;palm(TD.cx+Math.cos(a)*172,TD.cy+Math.sin(a)*172,k*.13)}
+ for(let k=0;k<8;k++){const a=k/8*6.28;bench(TD.cx+Math.cos(a)*112,TD.cy+Math.sin(a)*112,Math.abs(Math.cos(a))>.7)}
+ // parquinho e carrinho de pipoca
+ const px=TD.cx-40,py=TD.cy+215;ctx.fillStyle='#e8d090';ctx.fillRect(px-40,py-22,80,44);ctx.strokeStyle='#c83a3a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(px-30,py-14);ctx.lineTo(px+10,py-14);ctx.stroke();ctx.strokeStyle='#888';ctx.lineWidth=1.5;for(const sx of[-22,0]){const sw=Math.sin(G.time*2+sx)*6;ctx.beginPath();ctx.moveTo(px+sx,py-14);ctx.lineTo(px+sx+sw,py+4);ctx.stroke()}ctx.fillStyle='#3a7ad8';ctx.fillRect(px+18,py-12,14,26);ctx.fillStyle='#f0c030';ctx.beginPath();ctx.moveTo(px+18,py-12);ctx.lineTo(px+32,py+14);ctx.lineTo(px+26,py+14);ctx.fill();
+ drawEmo('🍿',TD.cx+70,TD.cy+200,12);
+ // igreja matriz na cidade
+ const cx=l.x+70,cy=-330;ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(cx-26,cy-24,58,70);ctx.fillStyle='#f6f2e6';ctx.fillRect(cx-28,cy-20,56,64);ctx.fillStyle='#e6dcc0';ctx.fillRect(cx-10,cy-48,20,30);ctx.fillStyle='#4a7ac8';ctx.beginPath();ctx.moveTo(cx-13,cy-46);ctx.lineTo(cx,cy-64);ctx.lineTo(cx+13,cy-46);ctx.fill();ctx.fillStyle='#a87a3a';ctx.fillRect(cx-1.5,cy-76,3,14);ctx.fillRect(cx-6,cy-71,12,3);ctx.fillStyle='#7a4a24';rr(cx-8,cy+24,16,20,6);ctx.fill();
+ // Tocantinópolis na outra margem
+ const cols=['#f4e2b8','#9fd0e0','#f2c0c0','#c8e6a0','#fff','#e9a46a'];for(let k=0;k<10;k++){house(RW+50+(k%3)*58+hash(k)*20,-520+k*110+hash(k+5)*30,26+hash(k*2)*10,cols[k%6],k%3?'#b5523a':'#7a3a2a')}
+ sign(RW+120,-40,'TOCANTINÓPOLIS – TO','do outro lado do rio');
+ // balsa atravessando o rio
+ const bx=Math.sin(G.time*.07)*(RW-90),by=-560;ctx.fillStyle='rgba(0,0,0,.2)';ctx.fillRect(bx-42,by-14,90,34);ctx.fillStyle='#d8d4c8';ctx.fillRect(bx-45,by-18,90,34);ctx.fillStyle='#e8b030';ctx.fillRect(bx-45,by-18,90,4);ctx.fillRect(bx-45,by+12,90,4);ctx.fillStyle='#c83a3a';rr(bx-34,by-10,22,14,3);ctx.fill();ctx.fillStyle='#3a6ad8';rr(bx-6,by-10,22,14,3);ctx.fill();ctx.fillStyle='#555';ctx.fillRect(bx+24,by-12,14,24);ctx.font='900 9px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=2.5;ctx.strokeText('BALSA',bx,by+30);ctx.fillText('BALSA',bx,by+30)}
 function drawTDLand(l){const my0=(TD.j0-.5)*T,my1=(TD.j1+.5)*T;
  ctx.fillStyle='#5f9a48';ctx.fillRect(l.x,l.y,l.w,l.h);
  ctx.fillStyle='#3f7a34';ctx.fillRect(l.x,l.y,l.w,my0-l.y);ctx.fillRect(l.x,my1,l.w,l.y+l.h-my1);
@@ -1125,6 +1153,7 @@ function drawTDLand(l){const my0=(TD.j0-.5)*T,my1=(TD.j1+.5)*T;
  ctx.fillStyle='#d8d0c0';ctx.beginPath();ctx.arc(TD.cx,TD.cy,150,0,6.28);ctx.fill();ctx.strokeStyle='#b0a890';ctx.lineWidth=4;ctx.stroke();
  const cols=['#f4e2b8','#e9a46a','#9fd0e0','#f2c0c0','#c8e6a0','#fff'];for(let k=0;k<8;k++){const x=l.x+30+(k%2)*55,y=(k<4?-1:1)*(170+(k%4)*85);house(x,y,30+hash(k+3)*8,cols[k%6],k%3?'#b5523a':'#7a3a2a')}
  if(G.state==='build'){ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=1;ctx.beginPath();for(let i=TD.i0;i<=TD.i1;i++){ctx.moveTo(i*T-T/2,my0);ctx.lineTo(i*T-T/2,my1)}for(let j=TD.j0;j<=TD.j1+1;j++){ctx.moveTo(TD.i0*T-T/2,j*T-T/2);ctx.lineTo(TD.i1*T-T/2,j*T-T/2)}ctx.stroke()}
+ drawPFCity(l);
  sign(-RW-60,my0+60,'ORLA DA BEIRA-RIO','Porto Franco – MA');sign(TD.cx,-175,'PRAÇA DA FAMÍLIA','(antiga Praça do Coco)');
  ctx.fillStyle='#555';ctx.fillRect(l.x+120,my1-44,6,40);ctx.fillStyle='#1a7a3a';rr(l.x+60,my1-78,124,34,4);ctx.fill();ctx.fillStyle='#fff';ctx.font='900 11px system-ui';ctx.textAlign='center';ctx.fillText('ENTRONCAMENTO',l.x+122,my1-66);ctx.font='700 9px system-ui';ctx.fillText('Centro · Imperatriz',l.x+122,my1-53)}
 function drawCore(){const c=G.core,L=c.lvl,cx=TD.cx,cy=TD.cy;ctx.fillStyle='rgba(0,0,0,.3)';rr(cx-60+8,cy-56+10,124,124,8);ctx.fill();
