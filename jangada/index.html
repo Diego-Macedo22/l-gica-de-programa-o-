@@ -133,6 +133,7 @@ h2{font-size:24px;font-weight:900;color:#ffd27a;text-shadow:0 2px 0 #5a3410}
   <p class="sub">De Palmas até Porto Franco – MA · v0.5</p>
   <button class="btn" id="bCont">⏩ Continuar</button>
   <button class="btn" id="bNew">▶ Nova viagem</button>
+  <button class="btn sec" id="bFort">🏰 Ir direto pro Forte (PF)</button>
   <button class="btn sec" id="bShop">🛒 Melhorias <span id="mCoins"></span></button>
   <button class="btn sec" id="bHelp">❓ Como jogar</button>
   <p class="foot" id="mStats"></p>
@@ -1372,6 +1373,7 @@ function renderShop(){$('#sCoins').textContent=META.coins;const box=$('#shopList
   b.onclick=()=>{if(maxed)return;if(META.coins<cost){snd(150,.12,'square',.04);return}META.coins-=cost;META.up[u.id]=lv+1;saveMeta();SFX.level();renderShop()};box.appendChild(b)}}
 let shopBack='scMenu';
 let newArm=0;$('#bNew').onclick=()=>{audio();const r=load(RK);if(r&&r.P&&Date.now()-newArm>3000){newArm=Date.now();$('#bNew').textContent='⚠️ Apaga a viagem salva! Toque de novo';setTimeout(()=>$('#bNew').textContent='▶ Nova viagem',3000);return}fs();wake();try{localStorage.removeItem(RK)}catch(e){}newRun()};
+$('#bFort').onclick=()=>{audio();const r=load(RK);if(r&&r.P&&Date.now()-newArm>3000){newArm=Date.now();$('#bFort').textContent='⚠️ Apaga a viagem salva! Toque de novo';setTimeout(()=>$('#bFort').textContent='🏰 Ir direto pro Forte (PF)',3000);return}fs();wake();P=newPlayer();G.tiles=new Map();for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)addTile(i,j);G.kills=0;G.coinsRun=0;META.runs++;saveMeta();Object.assign(P.inv,{madeira:P.inv.madeira+14,palha:P.inv.palha+6,cipo:P.inv.cipo+4,sucata:P.inv.sucata+4,assado:6,agua:6});startTD()};
 $('#bCont').onclick=()=>{audio();fs();wake();if(!loadRun())refreshMenu()};
 $('#bShop').onclick=()=>{audio();shopBack='scMenu';G.state='shop';renderShop();show('scShop')};
 $('#bOverShop').onclick=()=>{audio();shopBack='scOver';renderShop();show('scShop')};
